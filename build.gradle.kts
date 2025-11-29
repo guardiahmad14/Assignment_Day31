@@ -1,0 +1,22 @@
+plugins {
+    id("java")
+}
+
+group = "com.test"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("org.seleniumhq.selenium:selenium-java:4.10.0")
+    implementation("org.testng:testng:7.10.2")
+}
+
+tasks.test {
+    useTestNG() {
+        suiteXmlFiles
+        suites("src/test/resources/testng.xml")
+    }
+}
